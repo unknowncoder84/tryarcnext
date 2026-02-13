@@ -36,39 +36,66 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-50 via-white to-blue-50">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1572025418633-489b46e62332')] bg-cover bg-center opacity-5"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/10 via-transparent to-blue-900/10"></div>
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-blue-950 to-gray-900"></div>
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518005108369-12a8b1c429a0')] bg-cover bg-center opacity-10"></div>
+        
+        {/* Animated Background Shapes */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"></div>
+          <div className="absolute top-40 right-20 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style={{ animationDelay: '1s' }}></div>
+          <div className="absolute bottom-20 left-1/3 w-80 h-80 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style={{ animationDelay: '2s' }}></div>
+        </div>
         
         <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-5xl mx-auto text-center space-y-8 animate-fade-in">
-            <Badge className="bg-blue-900 text-white px-4 py-2 text-sm">AI-Powered Business Automation</Badge>
+          <div className="max-w-5xl mx-auto text-center space-y-8">
+            <Badge className="bg-white text-blue-900 px-6 py-2.5 text-sm font-semibold animate-bounce-in shadow-lg">
+              AI-Powered Business Automation
+            </Badge>
             
-            <h1 className="text-5xl md:text-7xl font-bold text-gray-900 leading-tight">
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-tight animate-slide-up">
               {heroData.headline}
             </h1>
             
-            <p className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
               {heroData.subheadline}
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6 animate-fade-in" style={{ animationDelay: '0.4s' }}>
               <Button 
                 size="lg" 
-                className="bg-blue-900 hover:bg-blue-800 text-white px-8 py-6 text-lg transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
+                className="bg-white text-blue-900 hover:bg-blue-50 px-10 py-7 text-lg font-semibold transition-all duration-300 hover:scale-105 shadow-2xl group"
                 onClick={() => navigate('/pricing')}
               >
-                Book a Strategy Call <ArrowRight className="ml-2 h-5 w-5" />
+                Book a Strategy Call 
+                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Button>
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="border-2 border-blue-900 text-blue-900 hover:bg-blue-900 hover:text-white px-8 py-6 text-lg transition-all duration-300"
+                className="border-2 border-white text-white hover:bg-white hover:text-blue-900 px-10 py-7 text-lg font-semibold transition-all duration-300 shadow-xl"
                 onClick={() => navigate('/case-studies')}
               >
                 View Case Studies
               </Button>
             </div>
+
+            {/* Stats Section */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-16 animate-fade-in" style={{ animationDelay: '0.6s' }}>
+              {heroData.stats.map((stat, index) => (
+                <div key={index} className="bg-white/10 backdrop-blur-md rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 hover:scale-105">
+                  <div className="text-4xl md:text-5xl font-bold text-white mb-2">{stat.value}</div>
+                  <div className="text-sm text-blue-100">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+          <div className="w-6 h-10 border-2 border-white/50 rounded-full flex items-start justify-center p-2">
+            <div className="w-1.5 h-3 bg-white rounded-full animate-pulse"></div>
           </div>
         </div>
       </section>
