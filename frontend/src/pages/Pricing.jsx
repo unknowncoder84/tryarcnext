@@ -211,8 +211,8 @@ export default function Pricing() {
           <div className="max-w-4xl mx-auto space-y-6">
             {[
               {
-                q: 'What's included in the setup fee?',
-                a: 'The setup fee covers complete system configuration, CRM integration, workflow design, team training, and initial optimization. You\'ll be fully operational within 2-3 weeks.'
+                q: 'What\'s included in the setup fee?',
+                a: 'The setup fee covers complete system configuration, CRM integration, workflow design, team training, and initial optimization. You will be fully operational within 2-3 weeks.'
               },
               {
                 q: 'Can I upgrade or downgrade my plan?',
