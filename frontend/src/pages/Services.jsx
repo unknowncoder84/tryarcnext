@@ -98,22 +98,30 @@ export default function Services() {
                   </div>
                   
                   <div className={`${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
-                    <Card className="overflow-hidden border-2 shadow-2xl hover:shadow-3xl transition-shadow duration-500">
-                      <div className="aspect-video bg-gradient-to-br from-blue-50 to-blue-100 relative overflow-hidden">
+                    <Card className="overflow-hidden border-2 shadow-2xl hover:shadow-3xl transition-all duration-500 group">
+                      <div className="aspect-video relative overflow-hidden">
                         <img 
-                          src="https://images.unsplash.com/photo-1648611648035-805e9ae87437" 
+                          src={service.image} 
                           alt={service.title}
-                          className="w-full h-full object-cover opacity-80"
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-blue-900/50 to-transparent"></div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-blue-900/80 to-transparent"></div>
+                        <div className="absolute bottom-6 left-6 right-6">
+                          <div className="flex items-center gap-3">
+                            <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-lg">
+                              <Icon className="h-6 w-6 text-blue-900" />
+                            </div>
+                            <div className="text-white font-bold text-xl">Featured Service</div>
+                          </div>
+                        </div>
                       </div>
                       <CardContent className="p-8">
                         <div className="grid grid-cols-2 gap-6">
-                          <div className="text-center p-6 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors">
+                          <div className="text-center p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl hover:scale-105 transition-transform duration-300 cursor-pointer">
                             <div className="text-3xl font-bold text-blue-900">98%</div>
                             <div className="text-sm text-gray-600 mt-2">Automation Rate</div>
                           </div>
-                          <div className="text-center p-6 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors">
+                          <div className="text-center p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl hover:scale-105 transition-transform duration-300 cursor-pointer">
                             <div className="text-3xl font-bold text-blue-900">24/7</div>
                             <div className="text-sm text-gray-600 mt-2">Active Monitoring</div>
                           </div>
