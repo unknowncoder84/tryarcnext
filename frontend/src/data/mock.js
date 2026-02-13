@@ -3,7 +3,13 @@
 export const heroData = {
   headline: "AI Automation Systems That Turn Leads Into Revenue",
   subheadline: "Arcanext builds intelligent automation systems that capture, nurture, and convert leads automatically.",
-  heroImage: "https://images.unsplash.com/photo-1572025418633-489b46e62332"
+  heroImage: "https://images.unsplash.com/photo-1572025418633-489b46e62332",
+  stats: [
+    { value: "98%", label: "Automation Rate" },
+    { value: "42%", label: "Average Lead Increase" },
+    { value: "24/7", label: "Active Monitoring" },
+    { value: "250+", label: "Businesses Automated" }
+  ]
 };
 
 export const servicesData = [
@@ -12,6 +18,7 @@ export const servicesData = [
     title: "Lead Capture Automation",
     description: "Automatically capture leads from websites, forms, and landing pages with intelligent data collection.",
     icon: "MousePointerClick",
+    image: "https://images.unsplash.com/photo-1532102235608-dc8fc689c9ab",
     features: ["Website forms integration", "Lead ad automation", "Smart landing pages", "Real-time notifications"]
   },
   {
@@ -19,6 +26,7 @@ export const servicesData = [
     title: "AI Follow-Up Systems",
     description: "Intelligent email, SMS, and WhatsApp automation that nurtures leads without manual effort.",
     icon: "Bot",
+    image: "https://images.unsplash.com/photo-1580893246395-52aead8960dc",
     features: ["Multi-channel messaging", "AI-powered responses", "Smart sequencing", "Personalized content"]
   },
   {
@@ -26,6 +34,7 @@ export const servicesData = [
     title: "CRM Automation",
     description: "Seamless integration with HubSpot, Salesforce, GoHighLevel, and Pipedrive for automated workflows.",
     icon: "Database",
+    image: "https://images.unsplash.com/photo-1573496130103-a442a3754d0e",
     features: ["Auto data sync", "Pipeline automation", "Task assignment", "Contact management"]
   },
   {
@@ -33,6 +42,7 @@ export const servicesData = [
     title: "Reporting Dashboards",
     description: "Real-time KPI tracking and ROI analytics to monitor performance and growth metrics.",
     icon: "BarChart3",
+    image: "https://images.unsplash.com/photo-1581092575198-f8970a271aa0",
     features: ["Custom dashboards", "Real-time analytics", "Performance metrics", "ROI tracking"]
   },
   {
@@ -40,6 +50,7 @@ export const servicesData = [
     title: "Custom Integrations",
     description: "Connect Stripe, Zapier, Calendly, webhooks and any business tool to create seamless workflows.",
     icon: "Puzzle",
+    image: "https://images.unsplash.com/photo-1650327034581-1711a15a5430",
     features: ["API integration", "Webhook setup", "Custom workflows", "Third-party tools"]
   }
 ];
