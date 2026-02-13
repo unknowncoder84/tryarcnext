@@ -120,16 +120,26 @@ export default function Home() {
                   key={service.id}
                   data-animate
                   id={`service-${service.id}`}
-                  className={`group hover:shadow-2xl transition-all duration-500 cursor-pointer border-2 hover:border-blue-900 ${
+                  className={`group hover:shadow-2xl transition-all duration-500 cursor-pointer border-2 hover:border-blue-900 overflow-hidden ${
                     isVisible[`service-${service.id}`] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                   }`}
                   style={{ transitionDelay: `${index * 100}ms` }}
                   onClick={() => navigate('/services')}
                 >
-                  <CardHeader>
-                    <div className="w-16 h-16 bg-blue-50 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-900 group-hover:scale-110 transition-all duration-300">
-                      <Icon className="h-8 w-8 text-blue-900 group-hover:text-white" />
+                  {/* Image Header */}
+                  <div className="relative h-48 overflow-hidden">
+                    <img 
+                      src={service.image} 
+                      alt={service.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-blue-900/90 via-blue-900/50 to-transparent"></div>
+                    <div className="absolute top-4 right-4 w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+                      <Icon className="h-8 w-8 text-blue-900" />
                     </div>
+                  </div>
+
+                  <CardHeader>
                     <CardTitle className="text-2xl group-hover:text-blue-900 transition-colors">
                       {service.title}
                     </CardTitle>
@@ -146,6 +156,12 @@ export default function Home() {
                         </li>
                       ))}
                     </ul>
+                    <Button 
+                      variant="ghost" 
+                      className="w-full mt-4 text-blue-900 hover:bg-blue-50 group-hover:translate-x-1 transition-transform"
+                    >
+                      Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
                   </CardContent>
                 </Card>
               );
